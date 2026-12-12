@@ -1,0 +1,54 @@
+=== KNN classification: two overlapping blobs (seed 42) ===
+train=150 test=50  feature2 scaled x8 in raw data
+k=5 raw features        test accuracy = 0.8600
+scaler mean=[-0.033  -0.5077] scale=[1.6141 7.1193]
+k=5 standardized        test accuracy = 0.9000
+5-fold CV on train (standardized inside each fold):
+  k=1   cv accuracy = 0.8400
+  k=3   cv accuracy = 0.8533
+  k=5   cv accuracy = 0.8667
+  k=7   cv accuracy = 0.8800
+  k=9   cv accuracy = 0.8600
+  k=11  cv accuracy = 0.8667
+  k=15  cv accuracy = 0.8733
+  k=21  cv accuracy = 0.8867  <- best
+final k=21 standardized  test accuracy = 0.8800
+confusion matrix (rows=true, cols=pred):
+[[22  3]
+ [ 3 22]]
+class 1: precision=0.8800 recall=0.8800 f1=0.8800
+final k=21 distance-weighted test accuracy = 0.8800
+final k=21 metric=manhattan  test accuracy = 0.8800
+final k=21 metric=cosine     test accuracy = 0.9000
+
+=== KNN regression: y = sin(x) + noise (seed 7) ===
+train=90 test=30
+  k=1   MAE=0.1440 RMSE=0.1928 R2=0.9254
+  k=3   MAE=0.1347 RMSE=0.1700 R2=0.9420
+  k=5   MAE=0.1345 RMSE=0.1680 R2=0.9433
+  k=9   MAE=0.1338 RMSE=0.1812 R2=0.9341
+  k=15  MAE=0.1383 RMSE=0.1944 R2=0.9242
+
+=== Decision boundary grid (k=21, standardized space) ===
+wrote examples/decision_boundary.csv: 41x41 grid over [-3,3]^2, fraction predicted class 1 = 0.4914
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+...........##########
+..........###########
+..........###########
+..........###########
+...........##########
+...........##########
+..........###########
+..........###########
+..........###########

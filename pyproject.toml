@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knn-from-scratch"
+version = "0.1.0"
+description = "K-nearest neighbors classifier and regressor from first principles (NumPy arrays only, no ML library)"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["knn_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
